@@ -28,6 +28,7 @@ dependencies = [
     "requests",
     "slack-sdk",
     "whitenoise",
+    "django-tripwire>=0.2.0",
 ]
 
 [project.optional-dependencies]

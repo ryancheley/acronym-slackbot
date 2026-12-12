@@ -13,6 +13,7 @@ dependencies = [
     { name = "django-environ" },
     { name = "django-health-check" },
     { name = "django-permissions-policy" },
+    { name = "django-tripwire" },
     { name = "djangorestframework" },
     { name = "gunicorn" },
     { name = "psycopg", extra = ["binary", "pool"] },
@@ -56,6 +57,7 @@ requires-dist = [
     { name = "django-model-info", marker = "extra == 'dev'" },
     { name = "django-nplusone", marker = "extra == 'dev'" },
     { name = "django-permissions-policy" },
+    { name = "django-tripwire", specifier = ">=0.2.0" },
     { name = "django-upgrade", marker = "extra == 'dev'" },
     { name = "djangorestframework" },
     { name = "djhtml", marker = "extra == 'dev'" },
@@ -384,6 +386,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/fd/86/02b1ce8cf345a59ec93538994760497d6cd6bc881621235c185f021c0804/django_permissions_policy-4.34.0.tar.gz", hash = "sha256:5026d2de614de1e29eb06fbf89e3a89b9fcda50a3e8f918c058f091e5b0dbd1f", size = 8701, upload-time = "2026-09-16T22:54:51.79Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/45/79/1f12cf6c14dfd7d83e0b7e108a17999a6377938b53ee5542dda21a63bbf2/django_permissions_policy-4.34.0-py3-none-any.whl", hash = "sha256:3022c1a067b80fadf6e79788b4bd379bfb5b16a51e8f43bdbee526a5c08db0eb", size = 9302, upload-time = "2026-09-16T22:54:50.405Z" },
+]
+
+[[package]]
+name = "django-tripwire"
+version = "0.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e1/f1/71154b465fcb81bb61a3ebb7cdc733d6f6a3fa628d0c37106453b20581a5/django_tripwire-0.2.0.tar.gz", hash = "sha256:310bf42fee8917f8a64ecd7a5d73f79f95ad7d3ee7d7ce7c782d21532fffda11", size = 11062, upload-time = "2026-12-11T16:16:02.654Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/3c/69/e2494fca34298fedcb1c6e8e540a2edb3ee6cdb69fa378fc1f72d2a7c764/django_tripwire-0.2.0-py3-none-any.whl", hash = "sha256:c95dfaa0c57d6c9af0247139ce2f1ebb5475d62e89b0aea0a8823e4ffd367105", size = 13596, upload-time = "2026-12-11T16:16:01.305Z" },
 ]
 
 [[package]]
