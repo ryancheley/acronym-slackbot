@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     "django.contrib.admindocs",
     # Third Party App
     "rest_framework",
+    "django_tripwire",
     # Local
     "core",
     "acronyms",
@@ -68,6 +69,7 @@ X_FRAME_OPTIONS = "DENY"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "django_tripwire.middleware.tripwire_middleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "csp.middleware.CSPMiddleware",
@@ -233,6 +235,25 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 if proxy_header := env("SECURE_PROXY_SSL_HEADER"):
     header, value = proxy_header.split(",")
     SECURE_PROXY_SSL_HEADER = (header, value)
+
+# Cache shared by all gunicorn workers, so django-tripwire's strikes and bans
+# apply across processes. The table is created by acronyms/migrations/0009.
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "django_cache",
+    },
+}
+
+
+# django-tripwire: behind Coolify's proxy REMOTE_ADDR is the proxy, which
+# appends the real client address to X-Forwarded-For.
+def tripwire_client_ip(request):
+    forwarded = request.headers.get("X-Forwarded-For")
+    return forwarded.split(",")[-1].strip() if forwarded else request.META["REMOTE_ADDR"]
+
+
+TRIPWIRE_CLIENT_IP = tripwire_client_ip
 
 GRAPH_MODELS = {
     "all_applications": True,
