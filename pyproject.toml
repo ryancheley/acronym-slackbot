@@ -15,8 +15,7 @@ authors = [
     {name = "Ryan Cheley", email = "rcheley@gmail.com"}
 ]
 dependencies = [
-    "Django>=6.0.7",
-    "django>=6.0.7",
+    "django>=6.1.4",
     "djangorestframework",
     "django-admin-interface",
     "django-csp",
