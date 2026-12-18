@@ -4,6 +4,7 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/automerge.yml': []
+    '.github/workflows/django-probe.yml': []
     '.github/workflows/django.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
